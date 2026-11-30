@@ -4,472 +4,392 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Bayu Diarsa | Web Developer & Creative Tech</title>
+	<title>Bayu Diarsa — Web Developer di Bali</title>
 	<meta name="description"
-		content="Portfolio profesional Bayu Diarsa - Web Developer & Creative Technologist asal Bali.">
+		content="Bayu Diarsa — Web Developer & Creative Technologist asal Bali. Membangun aplikasi web yang rapi, cepat, dan mudah digunakan.">
+	<link rel="canonical" href="https://bayudiarsa.com/">
 
-	<!-- Google Fonts -->
+	<!-- Open Graph -->
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://bayudiarsa.com/">
+	<meta property="og:title" content="Bayu Diarsa — Web Developer di Bali">
+	<meta property="og:description"
+		content="Membangun aplikasi web yang rapi, cepat, dan mudah digunakan — dari antarmuka hingga sistem di balik layar.">
+	<meta property="og:image" content="https://bayudiarsa.com/images/bd.png">
+	<meta name="twitter:card" content="summary">
+
+	<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+
+	<!-- Set theme before paint to avoid flash -->
+	<script>
+		(function () {
+			var saved = null;
+			try { saved = localStorage.getItem('theme'); } catch (e) { }
+			var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+			document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+			document.documentElement.classList.add('js');
+		})();
+	</script>
+
+	<!-- Fonts -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link
-		href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@100..900&display=swap"
+		href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
 		rel="stylesheet">
 
-	<!-- Lucide Icons -->
-	<script src="https://unpkg.com/lucide@latest"></script>
-
-	<!-- Custom CSS -->
-	<link rel="stylesheet" href="css/style.css?v=0.1">
-
-	<link rel="shortcut icon" href="images/bd_dTc_icon.ico" />
+	<link rel="stylesheet" href="css/style.css?v=2.0">
+	<link rel="shortcut icon" href="images/bd_dTc_icon.ico">
 </head>
 
 <body>
+	<a class="skip-link" href="#main">Lewati ke konten</a>
 
-	<!-- Custom Cursor Elements -->
-	<div class="cursor-dot"></div>
-	<div class="cursor-outline"></div>
+	<header class="site-header" id="site-header">
+		<div class="container header-inner">
+			<a href="#top" class="brand" aria-label="Bayu Diarsa — beranda">
+				<span class="brand-mark">BD</span>
+				<span class="brand-name">Bayu Diarsa</span>
+			</a>
 
-	<nav>
-		<div class="container nav-content">
-			<a href="#" class="logo">Bayu Diarsa</a>
-			<div class="nav-links">
+			<nav class="nav" id="nav" aria-label="Navigasi utama">
 				<a href="#about">Tentang</a>
-				<a href="#projects">Karya</a>
+				<a href="#services">Layanan</a>
+				<a href="#process">Cara Kerja</a>
+				<a href="#work">Karya</a>
 				<a href="#contact">Kontak</a>
-			</div>
-			<div style="display: flex; gap: 1rem; align-items: center;">
-				<button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
-					<i data-lucide="moon" class="theme-icon-dark"></i>
-					<i data-lucide="sun" class="theme-icon-light" style="display: none;"></i>
+			</nav>
+
+			<div class="header-actions">
+				<button id="theme-toggle" class="icon-btn" type="button" aria-label="Ganti tema terang/gelap">
+					<span class="show-light"><i data-lucide="moon"></i></span>
+					<span class="show-dark"><i data-lucide="sun"></i></span>
 				</button>
-				<a href="mailto:hai@bayudiarsa.com" class="btn btn-primary"
-					style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">Hubungi</a>
+				<a href="mailto:hai@bayudiarsa.com" class="btn btn-primary btn-sm header-cta">Hubungi</a>
+				<button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Buka menu"
+					aria-expanded="false" aria-controls="nav">
+					<span class="show-closed"><i data-lucide="menu"></i></span>
+					<span class="show-open"><i data-lucide="x"></i></span>
+				</button>
 			</div>
 		</div>
-	</nav>
+	</header>
 
-	<main>
-		<!-- Hero Section -->
-		<section class="hero" id="hero-section">
-			<canvas id="hero-canvas"></canvas>
-			<div class="container hero-content">
-				<div class="tag animate-in">Profesional Web Developer based in Bali</div>
-				<h1 class="animate-in">Membangun <br><span id="typing-text"></span><span class="cursor"></span></h1>
-				<p class="hero-subtitle animate-in" style="animation-delay: 0.2s;">
-					Saya Bayu Diarsa, seorang web developer yang berfokus pada pengembangan aplikasi web berorientasi
-					pada pengalaman pengguna.
-				</p>
-				<div class="cta-buttons animate-in" style="animation-delay: 0.4s;">
-					<a href="#projects" class="btn btn-primary">Lihat Karya</a>
-					<a href="#" class="btn btn-secondary">Baca Blog</a>
+	<main id="main">
+		<!-- Hero -->
+		<section class="hero" id="top">
+			<div class="hero-bg" aria-hidden="true"></div>
+			<div class="container hero-grid">
+				<div class="hero-text">
+					<p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Web Developer · Bali, Indonesia</p>
+					<h1>Membangun aplikasi web yang <span class="accent">rapi, cepat,</span> dan mudah digunakan.</h1>
+					<p class="lead">
+						Saya Bayu Diarsa, web developer yang berfokus pada pengembangan aplikasi web berorientasi pada
+						pengalaman pengguna — mulai dari perancangan antarmuka hingga sistem di balik layar.
+					</p>
+					<div class="hero-actions">
+						<a href="mailto:hai@bayudiarsa.com?subject=Diskusi%20Proyek" class="btn btn-primary">
+							Diskusikan Proyek <i data-lucide="arrow-up-right"></i>
+						</a>
+						<a href="#services" class="btn btn-ghost">Lihat Layanan</a>
+					</div>
+					<ul class="social-list" aria-label="Media sosial">
+						<li><a href="https://linkedin.com/in/bdiarsa" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a></li>
+						<li><a href="https://github.com/diarsa" target="_blank" rel="noopener" aria-label="GitHub"><i data-lucide="github"></i></a></li>
+						<li><a href="https://instagram.com/bayudiarsa" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram"></i></a></li>
+						<li><a href="https://twitter.com/BAYUdiarsa" target="_blank" rel="noopener" aria-label="Twitter / X"><i data-lucide="twitter"></i></a></li>
+					</ul>
+				</div>
+
+				<aside class="profile-card" aria-label="Ringkasan profil">
+					<div class="profile-head">
+						<span class="avatar" aria-hidden="true">BD</span>
+						<div>
+							<p class="profile-name">Bayu Diarsa</p>
+							<p class="profile-role">Web Developer &amp; Creative Technologist</p>
+						</div>
+					</div>
+					<dl class="profile-list">
+						<div>
+							<dt><i data-lucide="map-pin"></i>Lokasi</dt>
+							<dd>Bali, Indonesia</dd>
+						</div>
+						<div>
+							<dt><i data-lucide="layers"></i>Fokus</dt>
+							<dd>Aplikasi web &amp; sistem informasi</dd>
+						</div>
+						<div>
+							<dt><i data-lucide="code-xml"></i>Peran</dt>
+							<dd>Full Stack · UI/UX · Konten</dd>
+						</div>
+						<div>
+							<dt><i data-lucide="rocket"></i>Proyek</dt>
+							<dd>20+ aplikasi web &amp; mobile</dd>
+						</div>
+					</dl>
+					<a class="profile-mail" href="mailto:hai@bayudiarsa.com">
+						<i data-lucide="mail"></i>
+						<span>hai@bayudiarsa.com</span>
+						<i data-lucide="arrow-up-right" class="push-right"></i>
+					</a>
+				</aside>
+			</div>
+		</section>
+
+		<!-- About -->
+		<section class="section" id="about">
+			<div class="container about-grid">
+				<div class="section-head reveal">
+					<p class="section-label">01 — Tentang</p>
+					<h2>Ide yang jelas, antarmuka yang intuitif, kode yang rapi.</h2>
+				</div>
+				<div class="about-body reveal">
+					<p>
+						Saya membantu organisasi dan bisnis mewujudkan ide menjadi produk digital yang benar-benar
+						berfungsi. Pendekatan saya sederhana: pahami kebutuhan pengguna terlebih dahulu, rancang
+						antarmuka yang jelas, lalu bangun dengan kode yang rapi dan mudah dirawat.
+					</p>
+					<p>
+						Selain pengembangan web, saya juga merancang UI/UX dan memproduksi konten visual — sehingga
+						produk tidak hanya bekerja dengan baik, tetapi juga tampil dan berkomunikasi dengan baik.
+					</p>
+					<ul class="facts">
+						<li><strong>20+</strong><span>Aplikasi web &amp; mobile dikembangkan</span></li>
+						<li><strong>3</strong><span>Bidang keahlian: pengembangan, desain, konten</span></li>
+						<li><strong>Bali</strong><span>Berbasis di Indonesia</span></li>
+					</ul>
 				</div>
 			</div>
 		</section>
 
-		<!-- Bento Projects Section -->
-		<section id="projects" class="container">
-			<div class="section-title">
-				<h2>Karya Terpilih</h2>
-				<p>Beberapa karya publik yang saya kembangkan.</p>
-			</div>
-
-			<div class="bento-grid">
-				<!-- <div class="bento-item large"
-					style="background-image: url(''); background-size: cover; background-position: center;">
-					<div class="bento-content">
-						<span class="tag">Web App</span>
-						<h3>Sistem Informasi Data Kemiskinan (SIDAK)</h3>
-						<p>Sistem informasi untuk manajemen data kemiskinan Kabupaten Bangli.</p>
-						<a href="https://sidak.banglikab.go.id/" target="_blank"
-							style="color: var(--accent-color); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; display: block;">Detail
-							<i data-lucide="external-link" style="width: 12px; vertical-align: middle;"></i></a>
-					</div>
+		<!-- Services -->
+		<section class="section" id="services">
+			<div class="container">
+				<div class="section-head reveal">
+					<p class="section-label">02 — Layanan</p>
+					<h2>Keahlian &amp; peran</h2>
+					<p class="section-sub">Satu mitra untuk membangun, merancang, dan mengomunikasikan produk digital Anda.</p>
 				</div>
 
-				<div class="bento-item tall">
-					<div class="bento-content">
-						<span class="tag">Pendidikan</span>
+				<div class="card-grid">
+					<article class="card reveal">
+						<div class="card-icon"><i data-lucide="code-xml"></i></div>
+						<h3>Full Stack Development</h3>
+						<p>Membangun sistem yang scalable, dari antarmuka frontend hingga manajemen backend.</p>
+						<ul class="check-list">
+							<li>Aplikasi web &amp; sistem informasi</li>
+							<li>Dashboard &amp; visualisasi data</li>
+							<li>Integrasi API &amp; basis data</li>
+						</ul>
+					</article>
+
+					<article class="card reveal">
+						<div class="card-icon"><i data-lucide="pen-tool"></i></div>
+						<h3>UI/UX Design</h3>
+						<p>Merancang antarmuka yang bersih, modern, dan intuitif bagi pengguna.</p>
+						<ul class="check-list">
+							<li>Alur pengguna &amp; wireframe</li>
+							<li>Prototipe interaktif</li>
+							<li>Desain responsif untuk semua perangkat</li>
+						</ul>
+					</article>
+
+					<article class="card reveal">
+						<div class="card-icon"><i data-lucide="camera"></i></div>
+						<h3>Digital Content</h3>
+						<p>Videografi dan fotografi untuk kebutuhan konten media sosial.</p>
+						<ul class="check-list">
+							<li>Fotografi &amp; dokumentasi</li>
+							<li>Videografi &amp; editing</li>
+							<li>Konten media sosial</li>
+						</ul>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- Process -->
+		<section class="section" id="process">
+			<div class="container">
+				<div class="section-head reveal">
+					<p class="section-label">03 — Cara Kerja</p>
+					<h2>Proses yang terstruktur dan transparan</h2>
+				</div>
+
+				<ol class="steps">
+					<li class="step reveal">
+						<span class="step-num">01</span>
+						<h3>Diskusi &amp; Analisis</h3>
+						<p>Memahami tujuan, pengguna, dan kebutuhan proyek sebelum menulis satu baris kode.</p>
+					</li>
+					<li class="step reveal">
+						<span class="step-num">02</span>
+						<h3>Perancangan</h3>
+						<p>Menyusun alur, wireframe, dan desain antarmuka untuk disepakati bersama.</p>
+					</li>
+					<li class="step reveal">
+						<span class="step-num">03</span>
+						<h3>Pengembangan</h3>
+						<p>Membangun dan menguji secara bertahap, dengan progres yang bisa Anda tinjau.</p>
+					</li>
+					<li class="step reveal">
+						<span class="step-num">04</span>
+						<h3>Peluncuran &amp; Dukungan</h3>
+						<p>Deploy, serah terima, dan pendampingan setelah aplikasi berjalan.</p>
+					</li>
+				</ol>
+			</div>
+		</section>
+
+		<!-- Work -->
+		<section class="section" id="work">
+			<div class="container">
+				<div class="section-head reveal">
+					<p class="section-label">04 — Karya</p>
+					<h2>Karya terpilih</h2>
+				</div>
+
+				<!--
+				Kartu proyek — hapus komentar ini untuk menampilkan proyek.
+				<div class="project-grid">
+					<a class="project reveal" href="https://sidak.banglikab.go.id/" target="_blank" rel="noopener">
+						<span class="project-tag">Web App</span>
+						<h3>SIDAK</h3>
+						<p>Sistem Informasi Data Kemiskinan untuk manajemen data kemiskinan Kabupaten Bangli.</p>
+						<span class="project-link">Kunjungi <i data-lucide="arrow-up-right"></i></span>
+					</a>
+					<a class="project reveal" href="https://melajah.id/" target="_blank" rel="noopener">
+						<span class="project-tag">Pendidikan</span>
 						<h3>MELAJAH.id</h3>
 						<p>Portal pembelajaran mandiri berbasis digital.</p>
-						<a href="https://melajah.id/" target="_blank"
-							style="color: var(--accent-color); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; display: block;">Detail
-							<i data-lucide="external-link" style="width: 12px; vertical-align: middle;"></i></a>
-					</div>
-				</div>
-
-				<div class="bento-item normal">
-					<div class="bento-content">
-						<span class="tag">Public Info</span>
-						<h3>Info COVID-19</h3>
+						<span class="project-link">Kunjungi <i data-lucide="arrow-up-right"></i></span>
+					</a>
+					<a class="project reveal" href="https://covid19.banglikab.go.id/" target="_blank" rel="noopener">
+						<span class="project-tag">Informasi Publik</span>
+						<h3>Info COVID-19 Bangli</h3>
 						<p>Dashboard real-time penyebaran virus di Kabupaten Bangli.</p>
-						<a href="https://covid19.banglikab.go.id/" target="_blank"
-							style="color: var(--accent-color); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; display: block;">Detail
-							<i data-lucide="external-link" style="width: 12px; vertical-align: middle;"></i></a>
-					</div>
+						<span class="project-link">Kunjungi <i data-lucide="arrow-up-right"></i></span>
+					</a>
 				</div>
+				-->
 
-				<div class="bento-item normal">
-					<div class="bento-content">
-						<span class="tag">Education</span>
-						<h3>Melajah.id</h3>
-						<p>Portal pembelajaran mandiri berbasis digital.</p>
-						<a href="https://melajah.id/" target="_blank"
-							style="color: var(--accent-color); text-decoration: none; font-size: 0.8rem; margin-top: 1rem; display: block;">Detail
-							<i data-lucide="external-link" style="width: 12px; vertical-align: middle;"></i></a>
+				<div class="work-panel reveal">
+					<div>
+						<p class="work-stat">20+</p>
+						<p class="work-stat-label">aplikasi web &amp; mobile</p>
 					</div>
-				</div> -->
-
-				<div class="bento-item normal" style="background: var(--accent-color); color: white;">
-					<div class="bento-content">
-						<h3>Lihat Lainnya</h3>
-						<p style="color: rgba(255,255,255,0.8)">Saya telah mengerjakan lebih dari 20+ aplikasi web &
-							mobile.</p>
-						<i data-lucide="arrow-right-circle"
-							style="position: absolute; top: 2rem; right: 2rem; width: 32px; height: 32px;"></i>
+					<div class="work-copy">
+						<h3>Portofolio lengkap tersedia atas permintaan</h3>
+						<p>
+							Studi kasus, tangkapan layar, dan detail teknis proyek dapat saya bagikan secara langsung
+							sesuai kebutuhan Anda.
+						</p>
+						<a href="mailto:hai@bayudiarsa.com?subject=Permintaan%20Portofolio" class="btn btn-ghost">
+							Minta Portofolio <i data-lucide="arrow-up-right"></i>
+						</a>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- Roles Section -->
-		<section id="about" class="container" style="margin-bottom: 100px;">
-			<div class="section-title">
-				<h2>Keahlian & Peran</h2>
-			</div>
-			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
-				<div class="bento-item" style="justify-content: flex-start; min-height: 200px;">
-					<i data-lucide="code-2" style="color: var(--accent-color); margin-bottom: 1.5rem;"></i>
-					<h3>Full Stack Developer</h3>
-					<p>Membangun sistem yang scalable dari frontend hingga backend management.</p>
-				</div>
-				<div class="bento-item" style="justify-content: flex-start; min-height: 200px;">
-					<i data-lucide="palette" style="color: var(--accent-color); margin-bottom: 1.5rem;"></i>
-					<h3>UI/UX Designer</h3>
-					<p>Merancang antarmuka yang bersih, modern, dan intuitif bagi pengguna.</p>
-				</div>
-				<div class="bento-item" style="justify-content: flex-start; min-height: 200px;">
-					<i data-lucide="camera" style="color: var(--accent-color); margin-bottom: 1.5rem;"></i>
-					<h3>Digital Creator</h3>
-					<p>Berpengalaman dalam videografi dan fotografi untuk konten media sosial.</p>
+		<!-- Contact -->
+		<section class="section" id="contact">
+			<div class="container">
+				<div class="contact-panel reveal">
+					<p class="section-label">05 — Kontak</p>
+					<h2>Punya proyek yang ingin diwujudkan?</h2>
+					<p class="section-sub">Ceritakan kebutuhan Anda. Saya akan membantu menemukan solusi yang tepat.</p>
+					<div class="contact-actions">
+						<a href="mailto:hai@bayudiarsa.com?subject=Diskusi%20Proyek" class="btn btn-primary btn-lg">
+							<i data-lucide="mail"></i> hai@bayudiarsa.com
+						</a>
+						<button type="button" class="btn btn-ghost btn-lg" id="copy-email"
+							data-email="hai@bayudiarsa.com">
+							<span class="copy-default"><i data-lucide="copy"></i> Salin email</span>
+							<span class="copy-done"><i data-lucide="check"></i> Tersalin</span>
+						</button>
+					</div>
+					<p class="contact-alt">
+						atau terhubung lewat
+						<a href="https://linkedin.com/in/bdiarsa" target="_blank" rel="noopener">LinkedIn</a>
+					</p>
 				</div>
 			</div>
 		</section>
 	</main>
 
-	<footer id="contact">
-		<div class="container">
-			<div class="social-links">
-				<a href="https://linkedin.com/in/bdiarsa"><i data-lucide="linkedin"></i></a>
-				<a href="https://instagram.com/bayudiarsa"><i data-lucide="instagram"></i></a>
-				<a href="https://github.com/diarsa"><i data-lucide="github"></i></a>
-				<a href="https://twitter.com/BAYUdiarsa"><i data-lucide="twitter"></i></a>
-			</div>
-			<p>&copy; 2016-2025 Bayu Diarsa. Dibuat dengan dedikasi di Bali.</p>
-			<div style="margin-top: 1rem; font-size: 0.8rem;">
-				<a href="mailto:hai@bayudiarsa.com"
-					style="color: var(--accent-color); text-decoration: none;">hai@bayudiarsa.com</a>
-			</div>
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<p>&copy; 2016–<span id="year">2026</span> Bayu Diarsa. Dibuat di Bali.</p>
+			<ul class="social-list" aria-label="Media sosial">
+				<li><a href="https://linkedin.com/in/bdiarsa" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a></li>
+				<li><a href="https://github.com/diarsa" target="_blank" rel="noopener" aria-label="GitHub"><i data-lucide="github"></i></a></li>
+				<li><a href="https://instagram.com/bayudiarsa" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram"></i></a></li>
+				<li><a href="https://twitter.com/BAYUdiarsa" target="_blank" rel="noopener" aria-label="Twitter / X"><i data-lucide="twitter"></i></a></li>
+			</ul>
+			<a href="#top" class="to-top">Kembali ke atas <i data-lucide="arrow-up"></i></a>
 		</div>
 	</footer>
 
+	<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 	<script>
-		// Initialize Lucide Icons
-		lucide.createIcons();
+		if (window.lucide) lucide.createIcons();
 
-		// Theme Toggle Logic
-		const themeToggle = document.getElementById('theme-toggle');
-		const htmlElement = document.documentElement;
-		const moonIcon = document.querySelector('.theme-icon-dark');
-		const sunIcon = document.querySelector('.theme-icon-light');
+		const root = document.documentElement;
 
-		// Check for saved theme
-		const savedTheme = localStorage.getItem('theme') || 'dark';
-		htmlElement.setAttribute('data-theme', savedTheme);
-		updateThemeIcons(savedTheme);
-
-		themeToggle.addEventListener('click', () => {
-			const currentTheme = htmlElement.getAttribute('data-theme');
-			const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-			htmlElement.setAttribute('data-theme', newTheme);
-			localStorage.setItem('theme', newTheme);
-			updateThemeIcons(newTheme);
+		// Theme toggle
+		document.getElementById('theme-toggle').addEventListener('click', () => {
+			const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+			root.setAttribute('data-theme', next);
+			try { localStorage.setItem('theme', next); } catch (e) { }
 		});
 
-		function updateThemeIcons(theme) {
-			if (theme === 'dark') {
-				moonIcon.style.display = 'block';
-				sunIcon.style.display = 'none';
-			} else {
-				moonIcon.style.display = 'none';
-				sunIcon.style.display = 'block';
-			}
-		}
+		// Header border on scroll
+		const header = document.getElementById('site-header');
+		const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+		window.addEventListener('scroll', onScroll, { passive: true });
+		onScroll();
 
-		// Navigation Smooth Scroll (Only on Click)
-		document.querySelectorAll('nav a, .cta-buttons a').forEach(anchor => {
-			anchor.addEventListener('click', function (e) {
-				const href = this.getAttribute('href');
-
-				// Only for internal hashes
-				if (href.startsWith('#') && href !== '#') {
-					e.preventDefault();
-					const target = document.querySelector(href);
-					if (target) {
-						window.scrollTo({
-							top: target.offsetTop - 80, // Offset for sticky nav
-							behavior: 'smooth'
-						});
-					}
-				}
-			});
-		});
-
-		// Typing Effect Logic
-		const typingText = document.getElementById('typing-text');
-		const phrases = ["Solusi Digital", "Web Apps", "Pengalaman Pengguna", "Karya Kreatif"];
-		let phraseIndex = 0;
-		let charIndex = 0;
-		let isDeleting = false;
-		let typeSpeed = 100;
-
-		function type() {
-			const currentPhrase = phrases[phraseIndex];
-
-			if (isDeleting) {
-				typingText.textContent = currentPhrase.substring(0, charIndex - 1);
-				charIndex--;
-				typeSpeed = 40;
-			} else {
-				typingText.textContent = currentPhrase.substring(0, charIndex + 1);
-				charIndex++;
-				typeSpeed = 100;
-			}
-
-			if (!isDeleting && charIndex === currentPhrase.length) {
-				isDeleting = true;
-				typeSpeed = 1500; // Pause at end
-			} else if (isDeleting && charIndex === 0) {
-				isDeleting = false;
-				phraseIndex = (phraseIndex + 1) % phrases.length;
-				typeSpeed = 300;
-			}
-
-			setTimeout(type, typeSpeed);
-		}
-
-		// Start typing effect
-		type();
-
-		// Custom Cursor Logic
-		const dot = document.querySelector('.cursor-dot');
-		const outline = document.querySelector('.cursor-outline');
-
-		window.addEventListener('mousemove', (e) => {
-			const posX = e.clientX;
-			const posY = e.clientY;
-
-			dot.style.left = `${posX}px`;
-			dot.style.top = `${posY}px`;
-
-			outline.animate({
-				left: `${posX}px`,
-				top: `${posY}px`
-			}, { duration: 500, fill: "forwards" });
-		});
-
-		// Hover effects for cursor
-		const interactiveElements = document.querySelectorAll('a, button, .bento-item');
-		interactiveElements.forEach(el => {
-			el.addEventListener('mouseenter', () => {
-				outline.style.transform = 'translate(-50%, -50%) scale(1.5)';
-				outline.style.background = 'rgba(59, 130, 246, 0.1)';
-			});
-			el.addEventListener('mouseleave', () => {
-				outline.style.transform = 'translate(-50%, -50%) scale(1)';
-				outline.style.background = 'none';
-			});
-		});
-
-		// Initial center for cursor
-		dot.style.transform = 'translate(-50%, -50%)';
-		outline.style.transform = 'translate(-50%, -50%)';
-
-		// Scroll Animation Observer (Smooth Reveal)
-		const observerOptions = {
-			threshold: 0.1,
-			rootMargin: '0px 0px -50px 0px'
+		// Mobile menu
+		const menuBtn = document.getElementById('menu-toggle');
+		const setMenu = (open) => {
+			header.classList.toggle('nav-open', open);
+			menuBtn.setAttribute('aria-expanded', String(open));
+			menuBtn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
 		};
+		menuBtn.addEventListener('click', () => setMenu(!header.classList.contains('nav-open')));
+		document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+		document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-		const observer = new IntersectionObserver((entries) => {
-			entries.forEach(entry => {
-				if (entry.isIntersecting) {
-					entry.target.classList.add('active');
-				}
-			});
-		}, observerOptions);
+		// Reveal on scroll
+		if ('IntersectionObserver' in window) {
+			const io = new IntersectionObserver((entries) => {
+				entries.forEach(entry => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('is-visible');
+						io.unobserve(entry.target);
+					}
+				});
+			}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+			document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+		} else {
+			document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+		}
 
-		// Applying reveal class to items
-		document.querySelectorAll('.bento-item, .section-title').forEach(item => {
-			item.classList.add('reveal');
-			observer.observe(item);
+		// Copy email
+		const copyBtn = document.getElementById('copy-email');
+		copyBtn.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(copyBtn.dataset.email);
+				copyBtn.classList.add('copied');
+				setTimeout(() => copyBtn.classList.remove('copied'), 2000);
+			} catch (e) {
+				window.location.href = 'mailto:' + copyBtn.dataset.email;
+			}
 		});
 
-		// Galaxy & Planet Animation
-		const canvas = document.getElementById('hero-canvas');
-		const ctx = canvas.getContext('2d');
-		let particles = [];
-		let planets = [];
-		const particleCount = 200;
-		const planetCount = 5;
-
-		function resizeCanvas() {
-			canvas.width = canvas.offsetWidth;
-			canvas.height = canvas.offsetHeight;
-		}
-
-		window.addEventListener('resize', resizeCanvas);
-		resizeCanvas();
-
-		class Star {
-			constructor() {
-				this.init();
-			}
-
-			init() {
-				this.x = Math.random() * canvas.width;
-				this.y = Math.random() * canvas.height;
-				this.size = Math.random() * 1.5;
-				this.speed = Math.random() * 0.05 + 0.01;
-				this.angle = Math.random() * Math.PI * 2;
-				this.opacity = Math.random();
-				this.twinkleSpeed = Math.random() * 0.01 + 0.005;
-			}
-
-			update() {
-				// Subtle orbital movement
-				const centerX = canvas.width / 2;
-				const centerY = canvas.height / 2;
-				const dx = this.x - centerX;
-				const dy = this.y - centerY;
-				const dist = Math.sqrt(dx * dx + dy * dy);
-
-				this.angle += this.speed / (dist * 0.01 + 1);
-				this.x = centerX + Math.cos(this.angle) * dist;
-				this.y = centerY + Math.sin(this.angle) * dist;
-
-				this.opacity += this.twinkleSpeed;
-				if (this.opacity > 1 || this.opacity < 0.2) this.twinkleSpeed *= -1;
-			}
-
-			draw() {
-				const theme = document.documentElement.getAttribute('data-theme');
-				const isDark = theme === 'dark' || !theme;
-				ctx.fillStyle = isDark ? `rgba(255, 255, 255, ${this.opacity})` : `rgba(59, 130, 246, ${this.opacity * 0.5})`;
-				ctx.beginPath();
-				ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-				ctx.fill();
-			}
-		}
-
-		class Planet {
-			constructor() {
-				this.init();
-			}
-
-			init() {
-				this.distance = Math.random() * (Math.min(canvas.width, canvas.height) * 0.4) + 100;
-				this.angle = Math.random() * Math.PI * 2;
-				this.size = Math.random() * 15 + 5;
-				this.speed = (Math.random() * 0.002 + 0.0005) * (Math.random() > 0.5 ? 1 : -1);
-				this.color = this.getRandomPlanetColor();
-				this.hasRing = Math.random() > 0.7;
-			}
-
-			getRandomPlanetColor() {
-				const colors = [
-					['#3b82f6', '#1d4ed8'], // Blue
-					['#8b5cf6', '#6d28d9'], // Purple
-					['#f59e0b', '#d97706'], // Gold
-					['#10b981', '#047857'], // Emerald
-					['#ef4444', '#b91c1c']  // Red
-				];
-				return colors[Math.floor(Math.random() * colors.length)];
-			}
-
-			update() {
-				this.angle += this.speed;
-			}
-
-			draw() {
-				const centerX = canvas.width / 2;
-				const centerY = canvas.height / 2;
-				const x = centerX + Math.cos(this.angle) * this.distance;
-				const y = centerY + Math.sin(this.angle) * this.distance;
-
-				// Planet glow
-				const gradient = ctx.createRadialGradient(x, y, 0, x, y, this.size);
-				gradient.addColorStop(0, this.color[0]);
-				gradient.addColorStop(1, this.color[1]);
-
-				ctx.shadowBlur = 15;
-				ctx.shadowColor = this.color[0];
-
-				// Draw Rings if any
-				if (this.hasRing) {
-					ctx.strokeStyle = `rgba(255, 255, 255, 0.2)`;
-					ctx.lineWidth = 2;
-					ctx.beginPath();
-					ctx.ellipse(x, y, this.size * 2, this.size * 0.5, this.angle, 0, Math.PI * 2);
-					ctx.stroke();
-				}
-
-				ctx.fillStyle = gradient;
-				ctx.beginPath();
-				ctx.arc(x, y, this.size, 0, Math.PI * 2);
-				ctx.fill();
-
-				ctx.shadowBlur = 0; // Reset
-			}
-		}
-
-		function initGalaxy() {
-			particles = [];
-			planets = [];
-			for (let i = 0; i < particleCount; i++) particles.push(new Star());
-			for (let i = 0; i < planetCount; i++) planets.push(new Planet());
-		}
-
-		function animateGalaxy() {
-			ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-			// Drawing Galaxy Core Glow
-			const theme = document.documentElement.getAttribute('data-theme');
-			const isDark = theme === 'dark' || !theme;
-			const coreGlow = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, 0, canvas.width / 2, canvas.height / 2, canvas.width / 2);
-			coreGlow.addColorStop(0, isDark ? 'rgba(59, 130, 246, 0.05)' : 'rgba(37, 99, 235, 0.02)');
-			coreGlow.addColorStop(1, 'transparent');
-			ctx.fillStyle = coreGlow;
-			ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-			particles.forEach(p => {
-				p.update();
-				p.draw();
-			});
-			planets.forEach(p => {
-				p.update();
-				p.draw();
-			});
-			requestAnimationFrame(animateGalaxy);
-		}
-
-		initGalaxy();
-		animateGalaxy();
-
-		themeToggle.addEventListener('click', () => {
-			setTimeout(initGalaxy, 100);
-		});
+		document.getElementById('year').textContent = new Date().getFullYear();
 	</script>
 </body>
 
